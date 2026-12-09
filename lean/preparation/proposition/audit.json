@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All digits of zero vanish, so its weighted polynomial is zero. Adding omitted leading zero digits leaves the sum unchanged.",
+      "clause": "weighted-binary-digits",
+      "conclusion": "Taking the finite sum of the complex digit coefficients times the indexed powers of the polynomial variable yields S of the original paper.",
+      "definitions": "Base-two digits are listed least significant first, so the map index is the exponent assigned to that digit in the paper.",
+      "dependencies": "Mathlib provides the natural number digit list and indexed list mapping, and the polynomial API provides constants and the variable.",
+      "hypotheses": "The input u is a natural number, which is exactly the allowed nonnegative integer digit argument in the manuscript.",
+      "nonvacuity": "Binary expansion gives a finite sum for every natural input and in particular the one-digit input one has polynomial one.",
+      "quantifiers": "This definition applies to every natural input and to every root parameter used to evaluate the resulting polynomial.",
+      "scope_and_credit": "The digit weighting is the specialization to power weights introduced in Section 1.1 on page 3 by Sobolewski and Ulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest tested row and column are both zero, and the largest digit argument is twice the size minus two.",
+      "clause": "hankel-determinant",
+      "conclusion": "Evaluation of the determinant polynomial yields the paper’s weighted Hankel determinant because evaluation preserves addition and multiplication in its determinant expansion.",
+      "definitions": "The matrix entry in row i and column j is the weighted binary digit polynomial of the natural number i plus j. The determinant is computed over the complex polynomial ring.",
+      "dependencies": "The definition uses the weighted digit polynomial together with Mathlib finite indices and determinants over a commutative ring.",
+      "hypotheses": "The determinant definition is total on natural sizes. Its use in Question 6.2 is restricted by the target to sizes at least two.",
+      "nonvacuity": "Every finite square matrix over the polynomial ring has a determinant, and the factorization in Theorem 4.10 gives nonzero values as polynomials for all permitted sizes.",
+      "quantifiers": "For each size the matrix has all pairs of row and column indices from zero through the size minus one.",
+      "scope_and_credit": "Section 1.1 on page 3 defines H using the weighted sum-of-digits sequence itself. The paper gives the first-difference determinant G its own definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size two satisfies the lower bound. Sizes zero and one are excluded by the lower-bound conjunct in the target.",
+      "clause": "existential-domain",
+      "conclusion": "The entire target asks for an affirmative witness to the question, with a negative answer corresponding to a proof of its negation.",
+      "definitions": "The local polynomial p denotes the Hankel determinant of the selected size, so all later evaluations refer to that single matrix order.",
+      "dependencies": "Only the natural number order, the complex type and the previously defined determinant are involved in this domain clause.",
+      "hypotheses": "Among integers, the size bound two yields exactly the same admissible values as the Lean natural numbers satisfying two less than or equal to n.",
+      "nonvacuity": "The size and parameter domains are inhabited and give a well-defined search space, regardless of whether a multiple-root witness exists.",
+      "quantifiers": "The two existential quantifiers select one size n and one complex parameter z, with the remaining conditions required jointly at that pair.",
+      "scope_and_credit": "This is the pair of existential variables in Question 6.2 by both named authors on page 35 of the preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent one is included, which excludes parameter two, and the exponent zero is excluded, which avoids rejecting all parameters.",
+      "clause": "exceptional-roots",
+      "conclusion": "These two checks remove exactly zero and every doubled root of unity from the candidate set for repeated roots.",
+      "definitions": "A root of unity is a complex number whose positive integer power is one, so testing z divided by two describes the doubled roots of unity.",
+      "dependencies": "The equivalence uses multiplication and division by the nonzero complex number two and the positive-power definition on page 26.",
+      "hypotheses": "The witness is nonzero and its half has no positive power equal to one. Both restrictions occur as conjuncts on the same witness.",
+      "nonvacuity": "For parameter one the half has modulus one half, so every positive power has modulus below one and the two restrictions are jointly satisfiable.",
+      "quantifiers": "The excluded root-of-unity condition ranges over every positive natural exponent for the single complex witness z.",
+      "scope_and_credit": "Question 6.2 calls these the exceptional parameters. Corollary 5.12 uses the same restrictions in the form of a nonzero parameter whose half fails the root-of-unity test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A simple root satisfies the value equality alone. A repeated root satisfies both equalities, and common vanishing in the excluded parameter set still fails the target.",
+      "clause": "multiple-root",
+      "conclusion": "A root gives a linear factor, and the derivative at the root equals the value there of the quotient by that factor. The second zero therefore means the linear factor divides the quotient again.",
+      "definitions": "For a nonzero complex polynomial a multiple root means the square of the corresponding linear factor divides it. Polynomial evaluation and formal derivative encode that criterion.",
+      "dependencies": "The equivalence uses the polynomial factor theorem, the formal product rule and the nonvanishing in the paper’s Theorem 4.10.",
+      "hypotheses": "Complex coefficients give characteristic zero, and Theorem 4.10 ensures that the Hankel polynomial at every admitted order is nonzero.",
+      "nonvacuity": "The nonzero factorization from Theorem 4.10 removes the zero-polynomial ambiguity and there is no multiple root at order two, where the polynomial is constant.",
+      "quantifiers": "Both equalities are evaluated at the same complex witness and the same selected order of the Hankel determinant.",
+      "scope_and_credit": "The root multiplicity condition is the new existence question in Section 6. Theorem 5.11 and Corollary 5.12 propagate vanishing across indices and give no derivative equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9dc8ba519c257e6ea9ff1ba0c46a4b9c6b1dc01f6bae91a3b2502ddc0d99b048",
+  "repository": "lean4human/L4H-20261209-153913-33C3-SobolewskiUlasHankelQuestion62",
+  "reviewer_operation": "site-review-9LXNd6IstwU5FXEwAo-8P2tkgomDN2hFs_uu7bFsxNU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the entire Question 6.2 on page 35 and the definitions on page 3, including the digit weights, both matrix coordinates, the determinant, both existential witnesses, each exception and multiplicity at the same witness. Theorem 4.10 on page 21 guarantees a nonzero polynomial at every permitted size. The statement is registered in the affirmative direction as posed by Bartosz Sobolewski and Maciej Ulas.",
+  "source_digest": "1cb972958ad017783f92a7f03a96aa0ff2719a4755bd236d315c5744e4e30bb0",
+  "target_id": "proposition"
+}

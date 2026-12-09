@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $u=\\sum_{j\\ge 0}\\varepsilon_j2^j$, let $\\varepsilon_j\\in\\{0,1\\}$ be its binary digits, starting at the least significant position. Put\n$$\nS(u,t)=\\sum_{j\\ge 0}\\varepsilon_jt^j",
+      "id": "weighted-binary-digits",
+      "lean_fragment": "((Nat.digits 2 u).mapIdx fun j d => Polynomial.C (d : ℂ) * Polynomial.X ^ j).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H(n,t)=\\det\\bigl[S(i+j,t)\\bigr]_{0\\le i,j<n}.",
+      "id": "hankel-determinant",
+      "lean_fragment": "(Matrix.of fun i j : Fin n =>\n    SobolewskiUlasHankelQuestion62.digitPolynomial (i.val + j.val)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist an integer $n\\ge 2$ and a complex number $z$",
+      "id": "existential-domain",
+      "lean_fragment": "∃ n : ℕ, ∃ z : ℂ,\n    let p := SobolewskiUlasHankelQuestion62.hankelPolynomial n\n    2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $z\\ne 0$ and $z/2$ not a root of unity?",
+      "id": "exceptional-roots",
+      "lean_fragment": "z ≠ 0 ∧\n      (¬ ∃ d : ℕ, 0 < d ∧ (z / 2) ^ d = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A multiple root $z$ satisfies $H(n,z)=0$ and $\\left.\\frac{\\mathrm d}{\\mathrm dt}H(n,t)\\right|_{t=z}=0$.",
+      "id": "multiple-root",
+      "lean_fragment": "p.eval z = 0 ∧ p.derivative.eval z = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c8390250a45982dcd07996791b7caea6ec987b22",
+  "reading": {
+    "en": {
+      "contribution": "This registration fixes the positive existential proposition of Question 6.2. It encodes the original Hankel determinant over the complex polynomial ring and expresses multiplicity through evaluation of the polynomial and its formal derivative.",
+      "credit": "Bartosz Sobolewski and Maciej Ulas pose Question 6.2 in arXiv:2607.09376v1, page 35. Their Theorems 4.4 and 4.10 provide the special-size factorization and the positive-coefficient factorization used in the source audit.",
+      "motivation": "The paper identifies distinguished roots of weighted binary digit-sum Hankel polynomials and asks whether any root outside the listed exceptions can be repeated.",
+      "statement": "Do there exist an integer $n\\ge 2$ and a complex number $z$ such that $z$ is a multiple root of $H(n,t)$, with $z\\ne 0$ and $z/2$ not a root of unity?",
+      "title": "Multiple roots of weighted binary digit-sum Hankel determinants (Sobolewski–Ulas Question 6.2)"
+    },
+    "zh": {
+      "contribution": "本登记保留问题 6.2 的存在性方向，在复多项式环中构造原文行列式，并以多项式和形式导数在同一点求值为零表达多重根。",
+      "credit": "Bartosz Sobolewski 与 Maciej Ulas 在 arXiv:2607.09376v1 第 35 页提出问题 6.2。相关部分结果见原文定理 4.4 和定理 4.10。",
+      "motivation": "论文研究加权二进制数位和 Hankel 行列式的根，并追问零与二倍单位根之外是否有重复出现的根。",
+      "statement": "是否存在整数 $n\\ge 2$ 和复数 $z$，使得 $z$ 是 $H(n,t)$ 的多重根，且 $z\\ne 0$、$z/2$ 不是单位根？",
+      "title": "加权二进制数位和 Hankel 行列式的多重根（Sobolewski–Ulas 问题 6.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153913-33C3-SobolewskiUlasHankelQuestion62",
+  "review_scope": {
+    "boundary_cases": "Size two is admitted and its determinant is the constant negative one from Theorem 4.4 at k zero. Size one is excluded. The first root of unity has order one and the corresponding excluded parameter is two.",
+    "correspondence": {
+      "conclusion": "The stated root and the formal derivative vanish together at that same candidate, yielding a multiple root of the nonzero determinant polynomial.",
+      "correspondence": "The digit expansion, determinant, witness domain, exceptional sets and two evaluations agree with the frozen manuscript and the cited paper. The proof target is the positive existence statement.",
+      "definitions": "Page 3 defines the weighted digit sum by weighting the binary digit in position j by the j-th power of the variable. The size-n determinant uses the entry at the sum of its zero-based row and column indices.",
+      "hypotheses": "The matrix size is an integer at least two and the candidate root is a complex number outside both exceptional sets.",
+      "reviewer": "site-review-9LXNd6IstwU5FXEwAo-8P2tkgomDN2hFs_uu7bFsxNU",
+      "scope": "Question 6.2 concerns multiplicity at a fixed size and root. The neighboring questions study zero-index sets, root bounds or closed forms, and Conjecture 5.7 studies vanishing in a family of parameters excluded here.",
+      "source_statement": "Question 6.2 on page 35 asks whether some size at least two has a complex multiple root outside zero and the doubled roots of unity."
+    },
+    "dependencies": "The target uses Mathlib binary digits, polynomial construction, the matrix determinant, evaluation and formal derivative. The paper supplies the source definitions and Theorem 4.10 supplies the nonzero qualification in the multiplicity comparison.",
+    "domains": "Natural numbers represent the admissible integer sizes and positive power indices. The matrix index type has exactly n natural coordinates and the polynomial coefficients and parameter lie in the complex field.",
+    "nonvacuity": "Theorem 4.10 gives a nonzero polynomial at every allowed size. The candidate domain also contains one, since one half has no positive power equal to one.",
+    "preparer": "site-publication-c8390250a45982dcd07996791b7caea6ec987b22",
+    "reviewer": "site-review-9LXNd6IstwU5FXEwAo-8P2tkgomDN2hFs_uu7bFsxNU",
+    "source_sha256": "1cb972958ad017783f92a7f03a96aa0ff2719a4755bd236d315c5744e4e30bb0",
+    "target_digest": "4b6ca8e8f239386c713c70b69c00c8e4d75e60f3bbb67f19e8c39f0e663913e6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartosz Sobolewski",
+      "Maciej Ulas"
+    ],
+    "locator": "arXiv:2607.09376v1, §6, p. 35, Question 6.2",
+    "path": "README.md",
+    "prior_credit": "Sobolewski and Ulas give the factorization of $H(n_k,t)$ for $n_k=\\lceil 2^{k+2}/3\\rceil$ in Theorem 4.4. The geometric sum in that factorization has only simple roots, which excludes witnesses at every $n_k$. Theorem 4.10 shows that the only possible nonnegative real roots are $0$ and $2$, both excluded in Question 6.2.",
+    "revision": "c8390250a45982dcd07996791b7caea6ec987b22",
+    "sha256": "1cb972958ad017783f92a7f03a96aa0ff2719a4755bd236d315c5744e4e30bb0"
+  },
+  "source_digest": "1cb972958ad017783f92a7f03a96aa0ff2719a4755bd236d315c5744e4e30bb0",
+  "sources": {
+    "README.md": {
+      "sha256": "1cb972958ad017783f92a7f03a96aa0ff2719a4755bd236d315c5744e4e30bb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The polynomial obtained by weighting the binary digits by successive powers of X. -/\nnoncomputable def SobolewskiUlasHankelQuestion62.digitPolynomial (u : ℕ) : Polynomial ℂ :=\n  ((Nat.digits 2 u).mapIdx fun j d => Polynomial.C (d : ℂ) * Polynomial.X ^ j).sum\n\n/-- The size-n Hankel determinant as a polynomial over ℂ. -/\nnoncomputable def SobolewskiUlasHankelQuestion62.hankelPolynomial (n : ℕ) : Polynomial ℂ :=\n  (Matrix.of fun i j : Fin n =>\n    SobolewskiUlasHankelQuestion62.digitPolynomial (i.val + j.val)).det\n\n/-- Sobolewski and Ulas, Question 6.2. -/\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, ∃ z : ℂ,\n    let p := SobolewskiUlasHankelQuestion62.hankelPolynomial n\n    2 ≤ n ∧ z ≠ 0 ∧\n      (¬ ∃ d : ℕ, 0 < d ∧ (z / 2) ^ d = 1) ∧\n      p.eval z = 0 ∧ p.derivative.eval z = 0\n",
+    "state": "preparing",
+    "target_digest": "4b6ca8e8f239386c713c70b69c00c8e4d75e60f3bbb67f19e8c39f0e663913e6"
+  },
+  "target_id": "proposition"
+}
