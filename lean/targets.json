@@ -24,6 +24,30 @@
           "value": "此问考察去掉零根和二倍单位根所对应的全部因子以后，剩余因子是否可能有重数大于一的根。"
         }
       },
+      "review": {
+        "boundary_cases": "Size two is admitted and its determinant is the constant negative one from Theorem 4.4 at k zero. Size one is excluded. The first root of unity has order one and the corresponding excluded parameter is two.",
+        "correspondence": {
+          "conclusion": "The stated root and the formal derivative vanish together at that same candidate, yielding a multiple root of the nonzero determinant polynomial.",
+          "correspondence": "The digit expansion, determinant, witness domain, exceptional sets and two evaluations agree with the frozen manuscript and the cited paper. The proof target is the positive existence statement.",
+          "definitions": "Page 3 defines the weighted digit sum by weighting the binary digit in position j by the j-th power of the variable. The size-n determinant uses the entry at the sum of its zero-based row and column indices.",
+          "hypotheses": "The matrix size is an integer at least two and the candidate root is a complex number outside both exceptional sets.",
+          "reviewer": "site-review-9LXNd6IstwU5FXEwAo-8P2tkgomDN2hFs_uu7bFsxNU",
+          "scope": "Question 6.2 concerns multiplicity at a fixed size and root. The neighboring questions study zero-index sets, root bounds or closed forms, and Conjecture 5.7 studies vanishing in a family of parameters excluded here.",
+          "source_statement": "Question 6.2 on page 35 asks whether some size at least two has a complex multiple root outside zero and the doubled roots of unity."
+        },
+        "dependencies": "The target uses Mathlib binary digits, polynomial construction, the matrix determinant, evaluation and formal derivative. The paper supplies the source definitions and Theorem 4.10 supplies the nonzero qualification in the multiplicity comparison.",
+        "domains": "Natural numbers represent the admissible integer sizes and positive power indices. The matrix index type has exactly n natural coordinates and the polynomial coefficients and parameter lie in the complex field.",
+        "evidence": {
+          "audit_sha256": "b96316eb8f95a20b7ef0c4fde455c69fe5a9793f2c4309114cf632945b5724af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9dc8ba519c257e6ea9ff1ba0c46a4b9c6b1dc01f6bae91a3b2502ddc0d99b048"
+        },
+        "nonvacuity": "Theorem 4.10 gives a nonzero polynomial at every allowed size. The candidate domain also contains one, since one half has no positive power equal to one.",
+        "preparer": "site-publication-c8390250a45982dcd07996791b7caea6ec987b22",
+        "reviewer": "site-review-9LXNd6IstwU5FXEwAo-8P2tkgomDN2hFs_uu7bFsxNU",
+        "source_sha256": "1cb972958ad017783f92a7f03a96aa0ff2719a4755bd236d315c5744e4e30bb0",
+        "target_digest": "4b6ca8e8f239386c713c70b69c00c8e4d75e60f3bbb67f19e8c39f0e663913e6"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "c8390250a45982dcd07996791b7caea6ec987b22",
         "sha256": "1cb972958ad017783f92a7f03a96aa0ff2719a4755bd236d315c5744e4e30bb0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4b6ca8e8f239386c713c70b69c00c8e4d75e60f3bbb67f19e8c39f0e663913e6"
     }
   }
