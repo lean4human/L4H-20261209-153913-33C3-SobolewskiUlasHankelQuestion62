@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153913-33C3-SobolewskiUlasHankelQuestion62",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist an integer $n\\ge 2$ and a complex number $z$ such that $z$ is a multiple root of $H(n,t)$, with $z\\ne 0$ and $z/2$ not a root of unity?",
+          "title": "Multiple roots of weighted binary digit-sum Hankel determinants (Sobolewski–Ulas Question 6.2)",
+          "value": "The question asks whether the factors remaining after removal of the root at zero and the doubled roots of unity can have multiplicity greater than one."
+        },
+        "zh": {
+          "statement": "是否存在整数 $n\\ge 2$ 和复数 $z$，使得 $z$ 是 $H(n,t)$ 的多重根，且 $z\\ne 0$、$z/2$ 不是单位根？",
+          "title": "加权二进制数位和 Hankel 行列式的多重根（Sobolewski–Ulas 问题 6.2）",
+          "value": "此问考察去掉零根和二倍单位根所对应的全部因子以后，剩余因子是否可能有重数大于一的根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "arXiv:2607.09376v1, §6, p. 35, Question 6.2",
+        "path": "README.md",
+        "prior_credit": "Sobolewski and Ulas give the factorization of $H(n_k,t)$ for $n_k=\\lceil 2^{k+2}/3\\rceil$ in Theorem 4.4. The geometric sum in that factorization has only simple roots, which excludes witnesses at every $n_k$. Theorem 4.10 shows that the only possible nonnegative real roots are $0$ and $2$, both excluded in Question 6.2.",
+        "revision": "c8390250a45982dcd07996791b7caea6ec987b22",
+        "sha256": "1cb972958ad017783f92a7f03a96aa0ff2719a4755bd236d315c5744e4e30bb0"
+      },
+      "state": "preparing",
+      "target_digest": "4b6ca8e8f239386c713c70b69c00c8e4d75e60f3bbb67f19e8c39f0e663913e6"
+    }
+  }
 }
